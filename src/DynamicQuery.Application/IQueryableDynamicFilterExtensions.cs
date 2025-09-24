@@ -18,11 +18,17 @@ namespace DynamicQuery.Application
 
             if (filterExpressions.Any())
             {
-                var whereClause = string.Join(" AND ", filterExpressions); // Farklı alanlar arası AND
+                var whereClause = string.Join(" AND ", filterExpressions);
                 query = query.Where(whereClause, filterValues.ToArray());
             }
 
             return ApplySorting(query, dynamic);
+        }
+
+        public static IQueryable<T> ToDynamic<T>(this IQueryable<T> query, string queryString)
+        {
+            var dynamic = QueryStringHelper.ParseToDynamic(queryString);
+            return query.ToDynamic(dynamic);
         }
 
         private static void AddGlobalFilter<T>(Dynamic dynamic, List<string> filterExpressions, List<object> filterValues)
